@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Copy Signature</title>
+</head>
+
+<body>
+  <button onclick="copySignature()">📋 Copy Signature</button>
+
+  <script>
+    const signatureHTML = `
+    <table cellpadding="0" cellspacing="0" border="0"
+      style="width: 650px; height: auto; border-radius: 10px; box-sizing: border-box; font-family: Arial, sans-serif;">
+      <tr>
+        <td colspan="2" style="padding-bottom: 12px;">
+          <p style="margin: 0; font-size: 16px;"><strong>Thanks & Best regards,</strong></p>
+          <hr style="margin-top: 6px; width: 24px; height: 2px; background-color: #000; border: none;" align="left" />
+        </td>
+      </tr>
+      <tr>
+        <td style="width: 15%; vertical-align: top; padding-right: 8px;">
+          <a href="https://tmk-technologies.com.vn/?utm_source=email&utm_medium=signature&utm_campaign=contact_signature"
+            target="_blank" style="display: block; width: 160px;">
+            <img src="https://marcom.tecotec.top/logo_TMK_Technologies.png" alt="TMK Logo"
+              style="display: block; width: 100%;" />
+          </a>
+        </td>
+
+        <td style="width: 85%; padding-left: 8px; border-left: 0.5px solid #146EB4; vertical-align: top;">
+          <p style="margin: 0 0 6px; font-size: 14px;"><strong>Nguyen Huyen Trang (Mr.)</strong> / Chief of
+            Contract Division Dept</p>
+
+          <p style="margin: 4px 0; font-size: 14px;">
+            <a href="mailto:huyentrang@tmk-technologies.com.vn" style="text-decoration: none; color: black;">
+              Email: huyentrang@tmk-technologies.com.vn
+            </a>
+          </p>
+
+          <p style="margin: 4px 0; font-size: 14px;">
+            <a href="tel:+84913324553" style="text-decoration: none; color: black;">
+              Phone: +84 913 324 553
+            </a>
+          </p>
+
+          <hr style="height: 1px; background: #146EB4; border: none; margin: 6px 0;" />
+
+          <p style="font-weight: bold; margin: 6px 0 0; font-size: 14px; color: #FF9900;">TMK TECHNOLOGIES JOINT
+            STOCK COMPANY</p>
+
+          <p style="margin: 6px 0 4px; font-size: 14px;">
+            <span style="color: #146EB4; font-weight: bold;">Head Office:</span>
+            <span style="font-size: 14px;">SGR.O2-03.03, 34-35 Ben Van Don, Dist. 4, HCMC, Vietnam</span>
+          </p>
+
+          <p style="margin: 4px 0; font-size: 14px;">
+            <a href="tel:+84902831917" style="text-decoration: none; color: black;">
+              Tel: +84 902 831 917
+            </a>
+            <a href="mailto:info@tmk-technologies.com.vn" style="text-decoration: none; color: black;">
+              / Email: info@tmk-technologies.com.vn
+            </a>
+          </p>
+
+          <p style="margin: 4px 0 0 0; font-size: 14px;">
+            <a href="https://tmk-technologies.com.vn" target="_blank" style="text-decoration: none; color: black;">
+              Website: tmk-technologies.com.vn</a>
+          </p>
+        </td>
+      </tr>
+    </table>
+    `;
+
+    async function copySignature() {
+      try {
+        if (navigator.clipboard && window.ClipboardItem) {
+          // Copy dạng text/html (chuẩn cho email)
+          const blobHTML = new Blob([signatureHTML], { type: "text/html" });
+          const blobText = new Blob([signatureHTML], { type: "text/plain" });
+          const item = new ClipboardItem({ "text/html": blobHTML, "text/plain": blobText });
+          await navigator.clipboard.write([item]);
+          alert("✅ Signature (HTML) đã được copy! Dán vào Apple Mail ngay.");
+        } else {
+          // Fallback: execCommand
+          const tempEl = document.createElement("textarea");
+          tempEl.value = signatureHTML;
+          document.body.appendChild(tempEl);
+          tempEl.select();
+          document.execCommand("copy");
+          document.body.removeChild(tempEl);
+          alert("⚠️ Trình duyệt không hỗ trợ copy HTML.\nĐã copy dạng text thô, có thể dán vào Gmail/Word rồi copy lại.");
+        }
+      } catch (err) {
+        alert("❌ Lỗi copy: " + err);
+      }
+    }
+  </script>
+</body>
+
+</html>
